@@ -31,7 +31,15 @@ class _MyHomePageState extends State<MyHomePage> {
     return BlocProvider.value(
       value: cubit,
       child: Scaffold(
-        appBar: AppBar(title: Text(widget.title), centerTitle: true,),
+        appBar: AppBar(
+          title: Text(widget.title),
+          centerTitle: true,
+          elevation: 0,
+          bottom: PreferredSize(
+            preferredSize: const Size.fromHeight(1.0),
+            child: Container(color: Colors.black, height: 1.0),
+          ),
+        ),
         body: BlocBuilder<HomeCubit, HomeState>(
           builder: (context, state) {
             if (state.isLoading) {
@@ -51,46 +59,107 @@ class _MyHomePageState extends State<MyHomePage> {
               itemBuilder: (context, indext) {
                 final todo = state.items[indext];
                 return Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 8.0),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 6.0,
+                    horizontal: 8.0,
+                  ),
+
                   child: Card(
-                    color: const Color(0xFFE0F7FA),
+                    color: Colors.blue,
                     elevation: 2.0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12.0),
                     ),
                     child: ListTile(
-                      title: Text(todo.title),
-                      subtitle: Text(todo.date),
-                      leading: Checkbox(
-                        value: todo.isFinished,
-                        onChanged: (bool? newValue) {
-                          if(newValue != null){
-                          cubit.toggleTodoStatus(todo.id, newValue);
-                        }
-                        },
-                        activeColor: Colors.blueAccent,
+                      leading: Transform.scale(
+                        scale: 1.2,
+                        child: Checkbox(
+                          value: todo.isFinished,
+                          onChanged: (bool? newValue) {
+                            if (newValue != null) {
+                              cubit.toggleTodoStatus(todo.id, newValue);
+                            }
+                          },
+
+                          fillColor: WidgetStateProperty.all(
+                            const Color(0xFFD9D9D9),
+                          ),
+                          checkColor: Colors.black,
+                          side: const BorderSide(
+                            color: Colors.black,
+                            width: 2.5,
+                          ),
+                        ),
+                      ),
+                      title: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            todo.title,
+                            style: TextStyle(
+                              color: Colors.white,
+                              decoration: todo.isFinished
+                                  ? TextDecoration.lineThrough
+                                  : TextDecoration.none,
+                              decorationColor: Colors.black,
+                            ),
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              Icon(
+                                Icons.calendar_month,
+                                size: 16,
+                                color: Colors.white70,
+                              ),
+                              Text(
+                                todo.date,
+                                style: TextStyle(
+                                  fontSize: 10,
+                                  color: Colors.white70,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
                     ),
                   ),
                 );
               },
-              
             );
           },
         ),
-        floatingActionButton: FloatingActionButton(
-          onPressed: () async {
-            await Navigator.push(
-              context, 
-              MaterialPageRoute(builder: (context) => AddPage())
-              );
-              cubit.init();
-            
-          },
-          backgroundColor: Colors.redAccent,
-          child: Icon(Icons.add, color: Colors.white,),
-          
+        bottomNavigationBar: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: SizedBox(
+              width: double.infinity,
+              height: 56,
+              child: ElevatedButton.icon(
+                onPressed: () async {
+                  await Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => AddPage()),
+                  );
+                  cubit.init();
+                },
+                icon: const Icon(Icons.add, color: Colors.white),
+                label: const Text(
+                  'Добавить задачу',
+                  style: TextStyle(color: Colors.white, fontSize: 18),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF007AFF),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  elevation: 0,
+                ),
+              ),
+            ),
           ),
+        ),
       ),
     );
   }

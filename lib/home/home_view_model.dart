@@ -25,7 +25,8 @@ class HomeCubit extends Cubit<HomeState>{
 
     try{
       final items = await vm.loadList();
-      emit(state.copyWith(isLoading: false, items: items));
+      final filteredItems = _filterByDate(items);
+      emit(state.copyWith(isLoading: false, items: filteredItems));
     }catch(e){
       emit(state.copyWith(isLoading: false, error: e.toString()));
     }
@@ -38,6 +39,10 @@ class HomeCubit extends Cubit<HomeState>{
     } catch (e) {
       emit(state.copyWith(error: e.toString()));
     }
+  }
+
+  List<Todo> _filterByDate(List<Todo> items){
+    return [...items]..sort((a, b) => b.date.compareTo(a.date),);
   }
   
 }

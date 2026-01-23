@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lesson_3/home/home_page.dart';
+import 'package:lesson_3/settings/setting_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -16,7 +17,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const MyHomePage(title: 'Title'),
+      home: const MyHomePage(title: 'Мои задачи'),
     );
   }
 }

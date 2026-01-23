@@ -47,34 +47,58 @@ class _AddPageState extends State<AddPage> {
             Navigator.pop(context);
           }
         },
+
         child: Scaffold(
-          appBar: AppBar(title: Text('Title'), centerTitle: true),
+          appBar: AppBar(
+            title: Text('Новая задача'),
+            centerTitle: true,
+            elevation: 0,
+            bottom: PreferredSize(
+              preferredSize: const Size.fromHeight(1.0),
+              child: Container(color: Colors.black, height: 1.0),
+            ),
+          ),
           body: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              TextField(
-                controller: titleController,
-                decoration: InputDecoration(
-                  hintText: 'Введите задачу',
-                  enabledBorder: OutlineInputBorder(
-                    borderSide: BorderSide(color: Colors.blue),
+              SizedBox(height: 60),
+              Padding(
+                padding: const EdgeInsets.all(20),
+                child: TextField(
+                  controller: titleController,
+                  decoration: InputDecoration(
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+                    hintText: 'введите название задачи',
+                    contentPadding: EdgeInsets.symmetric(vertical: 20, horizontal: 10),
+                    filled: true,
+                    fillColor: const Color(0xFFD9D9D9),
+                    
                   ),
-                  focusedBorder: OutlineInputBorder(
-                    borderSide: BorderSide(color: Colors.blue),
-                  ),
-                ),
-              ),
-
-              SizedBox(height: 12),
-
-              ElevatedButton(
-                onPressed: onSave,
-                child: const Text(
-                  "Сохранить",
-                  style: TextStyle(color: Colors.blue),
                 ),
               ),
             ],
+          ),
+          bottomNavigationBar: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: SizedBox(
+                width: double.infinity,
+                height: 56,
+                child: ElevatedButton.icon(
+                  onPressed: () => onSave(),
+                  label: const Text(
+                    'Сохранить  ',
+                    style: TextStyle(color: Colors.white, fontSize: 18),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF007AFF),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    elevation: 0,
+                  ),
+                ),
+              ),
+            ),
           ),
         ),
       ),
